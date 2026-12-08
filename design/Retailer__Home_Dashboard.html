@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HisabSathi — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cf7e4a14185ce820===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#166534',
+        'on-forest-green': '#FFFFFF',
+        'forest-tint': '#DCFCE7',
+        'on-forest-tint': '#14532D',
+        'primary': '#166534',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003918',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#134E4A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F8F7',
+        'on-background': '#181D18',
+        'surface': '#F7F8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F1',
+        'surface-container': '#EAEFEA',
+        'surface-container-high': '#E2E8E2',
+        'on-surface': '#181D18',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col pb-24 relative">
+    <!-- Top App Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0">
+          <i data-lucide="store" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" id="greeting-text">Namaste, Sita Didi</p>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sita Kirana Pasal</h1>
+        </div>
+      </div>
+
+      <!-- Language Toggle EN / ने -->
+      <div class="inline-flex items-center bg-surface-container-low border border-outline-variant rounded-full p-gutter-xs shrink-0" role="group" aria-label="Language toggle">
+        <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">EN</span>
+        </button>
+        <button type="button" id="lang-ne" onclick="setLang(&#39;ne&#39;)" class="px-gutter-sm py-gutter-xs rounded-full text-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">ने</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Prominent AI Voice Assistant Card -->
+      <section aria-label="Voice Assistant">
+        <div class="bg-primary text-on-primary rounded-xl p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary-container" id="ai-eyebrow">HisabSathi AI Voice</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary text-balance" id="ai-title">Speak to record a sale or udharo</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container" id="ai-example">&#34;आज रामले १५०० को सामान लग्यो&#34;</p>
+          </div>
+          <a href="../retailer-ai-assistant/HisabSathiAIAssistant.html" aria-label="Open HisabSathi AI Voice Assistant" class="w-14 h-14 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+            <i data-lucide="mic" class="w-7 h-7" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4 Key Daily Metric Cards -->
+      <section aria-label="Today&#39;s Business Summary">
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <!-- Today's Recorded Sales -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" id="kpi-sales-label">Today&#39;s Sales</h3>
+              <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">रु. 18,450</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">14 entries</span>
+            </div>
+          </article>
+
+          <!-- Customer Credit Outstanding -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" id="kpi-credit-label">Credit Due</h3>
+              <span class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">रु. 12,800</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">6 customers</span>
+            </div>
+          </article>
+
+          <!-- Today's Expenses -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" id="kpi-expense-label">Today&#39;s Expenses</h3>
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                <i data-lucide="receipt" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">रु. 1,250</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tea, delivery</span>
+            </div>
+          </article>
+
+          <!-- Purchase Expenditure -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" id="kpi-purchase-label">Purchases</h3>
+              <span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">रु. 9,400</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">2 suppliers</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Simple Business Insight -->
+      <section aria-label="Business Insight">
+        <div class="bg-primary-container text-on-primary-container rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+          <i data-lucide="sparkles" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg" id="insight-title">Simple Business Insight</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty" id="insight-body">
+              Your recorded sales are रु. 2,100 higher than yesterday. Cooking oil and noodles were your most recorded items today.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recorded Products Sold Today (Strictly labeled Recorded Sales, NO stock/inventory) -->
+      <section aria-label="Recorded Products Sold Today" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" id="products-heading">Recorded Products Today</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant shrink-0">Recorded Sales</span>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wai Wai Noodles (75g)</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Recorded Sales: 24 pcs</p>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">रु. 600</p>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dhara Mustard Oil (1L)</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Recorded Sales: 6 bottles</p>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">रु. 1,680</p>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Jeera Masino Rice (25kg)</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Recorded Sales: 3 sacks</p>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">रु. 6,750</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section aria-label="Recent Transactions" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" id="recent-heading">Recent Transactions</h2>
+          <a href="../retailer-customer-khata/CustomerKhata.html" class="font-label text-label-lg text-primary hover:underline shrink-0">
+            <span data-design-text-token="label-lg">View Khata</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ram — Credit Sale</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Today, 2:15 PM • Voice entry</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">रु. 1,500</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Udharo</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <i data-lucide="banknote" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hari — Cash Repayment</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Today, 11:40 AM • Khata settled</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums">+ रु. 2,000</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">Received</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Mobile Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around z-30">
+      <a href="HomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-primary">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+      </a>
+      <a href="../retailer-customer-khata/CustomerKhata.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-on-surface-variant hover:text-primary">
+        <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Khata</span>
+      </a>
+      <a href="../retailer-ai-assistant/HisabSathiAIAssistant.html" aria-label="HisabSathi AI Assistant" class="flex flex-col items-center -mt-6">
+        <span class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center border-4 border-surface">
+          <i data-lucide="mic" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary mt-1">AI Voice</span>
+      </a>
+      <a href="../retailer-customer-khata/CustomerKhata.html#sales" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-on-surface-variant hover:text-primary">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Sales</span>
+      </a>
+      <a href="../retailer-customer-khata/CustomerKhata.html#reports" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-on-surface-variant hover:text-primary">
+        <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Reports</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const copy = {
+      en: {
+        greeting: 'Namaste, Sita Didi',
+        aiEyebrow: 'HisabSathi AI Voice',
+        aiTitle: 'Speak to record a sale or udharo',
+        sales: "Today's Sales",
+        credit: 'Credit Due',
+        expense: "Today's Expenses",
+        purchase: 'Purchases',
+        insightTitle: 'Simple Business Insight',
+        insightBody: 'Your recorded sales are रु. 2,100 higher than yesterday. Cooking oil and noodles were your most recorded items today.',
+        products: 'Recorded Products Sold Today',
+        recent: 'Recent Transactions'
+      },
+      ne: {
+        greeting: 'नमस्ते, सीता दिदी',
+        aiEyebrow: 'हिसाबसाथी एआई आवाज',
+        aiTitle: 'बिक्री वा उधारो टिप्न बोल्नुहोस्',
+        sales: 'आजको बिक्री',
+        credit: 'बाँकी उधारो',
+        expense: 'आजको खर्च',
+        purchase: 'खरिद खर्च',
+        insightTitle: 'सजिलो व्यापार सुझाव',
+        insightBody: 'आजको रेकर्ड गरिएको बिक्री हिजोभन्दा रु. २,१०० ले बढी छ। तेल र चाउचाउ आज सबैभन्दा धेरै बिक्री भए।',
+        products: 'आज रेकर्ड भएका बिक्री सामान',
+        recent: 'हालका कारोबारहरू'
+      }
+    };
+
+    function setLang(lang) {
+      const c = copy[lang];
+      document.getElementById('greeting-text').textContent = c.greeting;
+      document.getElementById('ai-eyebrow').textContent = c.aiEyebrow;
+      document.getElementById('ai-title').textContent = c.aiTitle;
+      document.getElementById('kpi-sales-label').textContent = c.sales;
+      document.getElementById('kpi-credit-label').textContent = c.credit;
+      document.getElementById('kpi-expense-label').textContent = c.expense;
+      document.getElementById('kpi-purchase-label').textContent = c.purchase;
+      document.getElementById('insight-title').textContent = c.insightTitle;
+      document.getElementById('insight-body').textContent = c.insightBody;
+      document.getElementById('products-heading').textContent = c.products;
+      document.getElementById('recent-heading').textContent = c.recent;
+
+      const enBtn = document.getElementById('lang-en');
+      const neBtn = document.getElementById('lang-ne');
+      if (lang === 'en') {
+        enBtn.classList.add('bg-primary', 'text-on-primary');
+        enBtn.classList.remove('text-on-surface-variant');
+        neBtn.classList.remove('bg-primary', 'text-on-primary');
+        neBtn.classList.add('text-on-surface-variant');
+      } else {
+        neBtn.classList.add('bg-primary', 'text-on-primary');
+        neBtn.classList.remove('text-on-surface-variant');
+        enBtn.classList.remove('bg-primary', 'text-on-primary');
+        enBtn.classList.add('text-on-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

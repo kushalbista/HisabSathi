@@ -1,0 +1,223 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function hasStoreParent(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) ||
+        existsAfter(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Validation Blueprints ---
+    function isValidStoreProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'shopName', 'ownerName', 'language',
+          'b2bConsent', 'seeded', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'shopName', 'ownerName', 'language',
+          'b2bConsent', 'seeded', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.shopName is string && data.shopName.size() >= 1 && data.shopName.size() <= 100
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 80
+        && data.language in ['en', 'ne']
+        && data.b2bConsent is bool
+        && data.seeded is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'phone', 'creditDue', 'status',
+          'lastActivityLabel', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'phone', 'creditDue', 'status',
+          'lastActivityLabel', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.phone is string && data.phone.size() >= 4 && data.phone.size() <= 24
+        && (data.creditDue is int || data.creditDue is float)
+        && data.creditDue >= 0 && data.creditDue <= 100000000
+        && data.status in ['due', 'paid']
+        && data.lastActivityLabel is string && data.lastActivityLabel.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'customerId', 'customerName', 'type', 'amount',
+          'receivedAmount', 'itemsSummary', 'source', 'timeLabel', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'customerId', 'customerName', 'type', 'amount',
+          'receivedAmount', 'itemsSummary', 'source', 'timeLabel', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.customerId is string && data.customerId.size() <= 128
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && data.type in ['credit_sale', 'cash_sale', 'repayment', 'expense', 'purchase']
+        && (data.amount is int || data.amount is float)
+        && data.amount > 0 && data.amount <= 100000000
+        && (data.receivedAmount is int || data.receivedAmount is float)
+        && data.receivedAmount >= 0 && data.receivedAmount <= 100000000
+        && data.itemsSummary is string && data.itemsSummary.size() <= 200
+        && data.source in ['voice', 'manual']
+        && data.timeLabel is string && data.timeLabel.size() >= 1 && data.timeLabel.size() <= 60
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRecordedProduct(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'unitLabel', 'quantitySold',
+          'totalAmount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'unitLabel', 'quantitySold',
+          'totalAmount', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.unitLabel is string && data.unitLabel.size() >= 1 && data.unitLabel.size() <= 40
+        && (data.quantitySold is int || data.quantitySold is float)
+        && data.quantitySold >= 0 && data.quantitySold <= 1000000
+        && (data.totalAmount is int || data.totalAmount is float)
+        && data.totalAmount >= 0 && data.totalAmount <= 100000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidStoreProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidStoreProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['language', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['b2bConsent', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['shopName', 'ownerName', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      match /customers/{customerId} {
+        allow get: if isValidId(userId) && isValidId(customerId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId) && isValidId(customerId)
+          && isOwner(userId)
+          && isValidCustomer(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasStoreParent(userId);
+
+        allow update: if isValidId(userId) && isValidId(customerId)
+          && isOwner(userId)
+          && isValidCustomer(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasStoreParent(userId)
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['creditDue', 'status', 'lastActivityLabel', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'updatedAt'])
+          );
+
+        allow delete: if isValidId(userId) && isValidId(customerId) && isOwner(userId);
+      }
+
+      match /transactions/{transactionId} {
+        allow get: if isValidId(userId) && isValidId(transactionId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId) && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().createdAt == request.time
+          && hasStoreParent(userId);
+
+        // Ledger entries are immutable once recorded
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(transactionId) && isOwner(userId);
+      }
+
+      match /recordedProducts/{productId} {
+        allow get: if isValidId(userId) && isValidId(productId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId) && isValidId(productId)
+          && isOwner(userId)
+          && isValidRecordedProduct(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasStoreParent(userId);
+
+        allow update: if isValidId(userId) && isValidId(productId)
+          && isOwner(userId)
+          && isValidRecordedProduct(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasStoreParent(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['quantitySold', 'totalAmount', 'unitLabel', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(productId) && isOwner(userId);
+      }
+    }
+  }
+}

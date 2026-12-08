@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Retailer shop profile and preferences owned by an authenticated shopkeeper.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the shop owner."
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the kirana shop."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Shopkeeper name for greeting."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "ne"],
+          "description": "Preferred UI language."
+        },
+        "b2bConsent": {
+          "type": "boolean",
+          "description": "Whether anonymised trends may contribute to B2B insights."
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Sentinel flag indicating initial store sample records were created."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "shopName", "ownerName", "language", "b2bConsent", "seeded", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer credit khata account belonging to a store owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "creditDue": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["due", "paid"]
+        },
+        "lastActivityLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "phone", "creditDue", "status", "lastActivityLabel", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable ledger entry recorded via voice or manual entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": ["credit_sale", "cash_sale", "repayment", "expense", "purchase"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "receivedAmount": {
+          "type": "number"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "source": {
+          "type": "string",
+          "enum": ["voice", "manual"]
+        },
+        "timeLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "customerId", "customerName", "type", "amount", "receivedAmount", "itemsSummary", "source", "timeLabel", "createdAt"]
+    },
+    "RecordedProduct": {
+      "title": "RecordedProduct",
+      "description": "Product recorded as sold today for the retailer home summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "quantitySold": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "unitLabel", "quantitySold", "totalAmount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Shopkeeper store profile and settings."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer khata balances and contact details isolated per shop owner."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Recorded sales, credit udharo, repayments, expenses, and purchases."
+    },
+    "/users/{userId}/recordedProducts/{productId}": {
+      "schema": { "$ref": "#/entities/RecordedProduct" },
+      "description": "Daily recorded product sales totals."
+    }
+  }
+}

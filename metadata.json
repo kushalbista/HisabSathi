@@ -1,0 +1,6 @@
+{
+  "name": "HisabSathi",
+  "description": "Voice-first Nepali kirana retailer ledger, customer khata, AI accounting assistant, and anonymised B2B retail intelligence portal.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

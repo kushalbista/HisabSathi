@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HisabSathi — Customer Khata</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cf7e4a14185ce820===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#166534',
+        'on-forest-green': '#FFFFFF',
+        'forest-tint': '#DCFCE7',
+        'on-forest-tint': '#14532D',
+        'primary': '#166534',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003918',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#134E4A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F8F7',
+        'on-background': '#181D18',
+        'surface': '#F7F8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F1',
+        'surface-container': '#EAEFEA',
+        'surface-container-high': '#E2E8E2',
+        'on-surface': '#181D18',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col pb-24">
+    <!-- Top App Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Customer Khata</h1>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Credit &amp; repayments</p>
+      </div>
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openRepaymentModal(&#39;Ram Bahadur Thapa&#39;, 1500)" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container">
+        <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-md">Record Payment</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Total Credit Outstanding Banner -->
+      <section aria-label="Total Credit Outstanding">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Outstanding Credit</p>
+            <p data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-warning tabular-nums">रु. 12,800</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">6 Active</span>
+        </div>
+      </section>
+
+      <!-- Search Customer -->
+      <section aria-label="Search Customers">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Search customer</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input type="search" id="customer-search" oninput="filterCustomers(this.value)" placeholder="Search customer name or phone..." class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container font-body text-body-md">
+          </div>
+        </label>
+      </section>
+
+      <!-- Customer List -->
+      <section aria-label="Customer List" class="flex flex-col gap-gutter-sm" id="customer-list">
+        <!-- Customer 1: Ram -->
+        <article data-customer-name="ram bahadur thapa" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ram Bahadur Thapa</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">9841-223109 • Last credit today</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">रु. 1,500</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Due</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <button type="button" onclick="openRepaymentModal(&#39;Ram Bahadur Thapa&#39;, 1500)" class="flex-1 min-h-[40px] rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Receive Payment</span>
+            </button>
+            <button type="button" onclick="toggleHistory(&#39;hist-ram&#39;)" class="min-h-[40px] px-gutter-md rounded-md border border-outline-variant text-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">History</span>
+            </button>
+          </div>
+          <!-- Expandable Credit History -->
+          <div id="hist-ram" class="hidden bg-surface-container-low rounded-md p-gutter-sm flex-col gap-gutter-xs">
+            <div class="flex justify-between text-body-md">
+              <span class="text-on-surface">Credit Sale (Voice)</span>
+              <span class="text-warning tabular-nums">रु. 1,500</span>
+            </div>
+            <div class="flex justify-between text-label-md text-on-surface-variant">
+              <span>Today, 2:15 PM</span>
+              <span>Paid: रु. 0</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Customer 2: Maya -->
+        <article data-customer-name="maya gurung" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Maya Gurung</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">9803-551920 • Partial paid 3d ago</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">रु. 4,200</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Due</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <button type="button" onclick="openRepaymentModal(&#39;Maya Gurung&#39;, 4200)" class="flex-1 min-h-[40px] rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Receive Payment</span>
+            </button>
+            <button type="button" onclick="toggleHistory(&#39;hist-maya&#39;)" class="min-h-[40px] px-gutter-md rounded-md border border-outline-variant text-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">History</span>
+            </button>
+          </div>
+          <div id="hist-maya" class="hidden bg-surface-container-low rounded-md p-gutter-sm flex-col gap-gutter-xs">
+            <div class="flex justify-between text-body-md">
+              <span class="text-on-surface">Partial Repayment</span>
+              <span class="text-success tabular-nums">- रु. 1,000</span>
+            </div>
+            <div class="flex justify-between text-body-md">
+              <span class="text-on-surface">Rice &amp; Lentils Credit</span>
+              <span class="text-warning tabular-nums">रु. 5,200</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Customer 3: Hari (Settled) -->
+        <article data-customer-name="hari prasad" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hari Prasad</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">9851-009412 • Settled today</p>
+          </div>
+          <div class="text-right">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums">रु. 0</p>
+            <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Empty State (Shown when search matches nothing) -->
+      <div id="empty-state" class="hidden bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg text-center flex-col items-center gap-gutter-sm">
+        <i data-lucide="search-x" class="w-8 h-8 text-on-surface-variant" aria-hidden="true"></i>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No customer found</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Try another name or use HisabSathi AI Voice to add a new customer.</p>
+      </div>
+    </main>
+
+    <!-- Partial / Full Repayment Modal -->
+    <div id="repayment-modal" class="hidden fixed inset-0 bg-on-surface/40 z-40 items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bg-surface-container-lowest rounded-xl p-gutter-lg w-full max-w-[358px] flex flex-col gap-gutter-md shadow-lg">
+        <div class="flex items-center justify-between">
+          <h2 id="modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Record Repayment</h2>
+          <button type="button" onclick="closeRepaymentModal()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" id="modal-customer-info">Customer: Ram Bahadur Thapa</p>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Amount Received (रु.)</span>
+          <input type="number" id="repay-amount" value="500" class="w-full min-h-[44px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg tabular-nums">
+        </label>
+        <div class="flex gap-gutter-sm">
+          <button type="button" onclick="setFullAmount()" class="flex-1 min-h-[40px] rounded-md border border-outline-variant text-primary font-label text-label-md">Full Amount</button>
+          <button type="button" onclick="saveRepayment()" class="flex-1 min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">Save Payment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Mobile Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around z-30">
+      <a href="../retailer-home/HomeDashboard.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-on-surface-variant hover:text-primary">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+      </a>
+      <a href="CustomerKhata.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-primary">
+        <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Khata</span>
+      </a>
+      <a href="../retailer-ai-assistant/HisabSathiAIAssistant.html" aria-label="HisabSathi AI Assistant" class="flex flex-col items-center -mt-6">
+        <span class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center border-4 border-surface">
+          <i data-lucide="mic" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary mt-1">AI Voice</span>
+      </a>
+      <a href="../retailer-home/HomeDashboard.html#sales" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-on-surface-variant hover:text-primary">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Sales</span>
+      </a>
+      <a href="../retailer-home/HomeDashboard.html#reports" class="flex flex-col items-center gap-gutter-xs py-gutter-xs px-gutter-sm text-on-surface-variant hover:text-primary">
+        <i data-lucide="bar-chart-2" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Reports</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let currentDue = 1500;
+    function toggleHistory(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+      el.classList.toggle('flex');
+    }
+    function openRepaymentModal(name, due) {
+      currentDue = due;
+      document.getElementById('modal-customer-info').textContent = `Customer: ${name} (Due: रु. ${due.toLocaleString()})`;
+      document.getElementById('repay-amount').value = Math.min(500, due);
+      const modal = document.getElementById('repayment-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeRepaymentModal() {
+      const modal = document.getElementById('repayment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function setFullAmount() {
+      document.getElementById('repay-amount').value = currentDue;
+    }
+    function saveRepayment() {
+      closeRepaymentModal();
+    }
+    function filterCustomers(query) {
+      const q = query.trim().toLowerCase();
+      const cards = document.querySelectorAll('#customer-list article');
+      let visible = 0;
+      cards.forEach(c => {
+        const match = c.getAttribute('data-customer-name').includes(q);
+        c.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      const empty = document.getElementById('empty-state');
+      empty.classList.toggle('hidden', visible > 0);
+      empty.classList.toggle('flex', visible === 0);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HisabSathi B2B Intelligence — Overview Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cf7e4a14185ce820===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#166534',
+        'on-forest-green': '#FFFFFF',
+        'forest-tint': '#DCFCE7',
+        'on-forest-tint': '#14532D',
+        'primary': '#166534',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003918',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#134E4A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F8F7',
+        'on-background': '#181D18',
+        'surface': '#F7F8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F1',
+        'surface-container': '#EAEFEA',
+        'surface-container-high': '#E2E8E2',
+        'on-surface': '#181D18',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#1E293B',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+    <!-- Fixed Enterprise Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface-container-lowest border-r border-outline-variant min-h-screen flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="bar-chart-3" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">HisabSathi B2B</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Retail Intelligence</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="B2B Portal Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="B2BOverviewDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#sales-trends" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Sales Trends</span>
+          </a>
+          <a href="#product-intelligence" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Product Intelligence</span>
+          </a>
+          <a href="#regional-intelligence" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="map" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Regional Intelligence</span>
+          </a>
+          <a href="#purchase-patterns" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="shopping-cart" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Purchase Patterns</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Privacy & Consent Guarantee Box -->
+      <div class="bg-primary-container/60 border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-primary">
+          <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Anonymised &amp; Aggregated</span>
+        </div>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Consent-based retail trends only. No individual shop or customer data is ever exposed.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Analytics Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Overview Dashboard</h1>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Sample Anonymised Data</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <select aria-label="Timeframe filter" class="min-h-[40px] px-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">
+            <option>Last 30 Days</option>
+            <option>Last 90 Days</option>
+            <option>Fiscal Year 2082/83</option>
+          </select>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Export Summary</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- KPI Row -->
+        <section aria-label="Aggregated Key Metrics" class="grid grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Participating Retailers</span>
+              <i data-lucide="store" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1,420</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">+8.4% consented shops</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Aggregated Recorded Sales</span>
+              <i data-lucide="banknote" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">NPR 48.6M</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">+12.1% vs prev 30d</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Top Category</span>
+              <i data-lucide="layers" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Cooking Oil &amp; Ghee</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">28.4% of recorded volume</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Fastest Growing Region</span>
+              <i data-lucide="map-pin" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Koshi Province</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">+16.8% YoY recorded sales</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts Row: Monthly Sales Trends & Regional Activity -->
+        <section aria-label="Sales Trends and Regional Activity" class="grid grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Monthly Sales Trend Bar Chart (7 cols) -->
+          <article class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Monthly Aggregated Sales Trend</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Recorded FMCG sales across consented Nepali retailers (Sample)</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">NPR Millions</span>
+            </header>
+            <!-- Clean SVG Bar Chart -->
+            <div class="w-full h-52 flex items-end justify-between gap-gutter-sm pt-gutter-md border-b border-outline-variant pb-gutter-xs">
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <div class="w-full bg-primary-container rounded-t-sm h-24"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Shrawan</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <div class="w-full bg-primary-container rounded-t-sm h-28"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Bhadra</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <div class="w-full bg-primary rounded-t-sm h-40"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ashwin</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <div class="w-full bg-primary rounded-t-sm h-44"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kartik</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <div class="w-full bg-primary-container rounded-t-sm h-32"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mangsir</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <div class="w-full bg-primary rounded-t-sm h-36"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Poush</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Regional Sales Activity (5 cols) -->
+          <article class="col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Regional Sales Activity</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Aggregated by province (min. 50 shops per bucket)</p>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Bagmati Province</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">34%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full w-[34%]"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Koshi Province</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">22%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full w-[22%]"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Lumbini Province</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">19%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full w-[19%]"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Gandaki &amp; Others</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">25%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full w-[25%]"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Product Category Trends Table -->
+        <section aria-label="Product Category Trends">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+            <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Product Category Trends (Aggregated)</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Updated daily • Anonymised</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Category</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Recorded Sales Volume</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">30d Growth</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Cooking Oil &amp; Ghee</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">NPR 13,802,400</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+14.2%</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Instant Noodles &amp; Snacks</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">NPR 10,410,000</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+9.8%</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Rice, Lentils &amp; Staples</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">NPR 15,240,000</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+6.1%</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Beverages &amp; Tea</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">NPR 9,147,600</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-warning tabular-nums">-1.4%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
